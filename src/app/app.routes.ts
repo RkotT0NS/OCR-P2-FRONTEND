@@ -1,20 +1,25 @@
-import { Routes } from '@angular/router';
-import {RegisterComponent} from './pages/register/register.component';
-import {LoginComponent} from './pages/login/login.component';
-import {AppComponent} from './app.component';
+import { Routes } from "@angular/router";
+import { RegisterComponent } from "./pages/register/register.component";
+import { LoginComponent } from "./pages/login/login.component";
+import { DashboardComponent } from "./pages/dashboard/dashboard.component";
+
+import { AppComponent } from "./app.component";
 
 export const routes: Routes = [
   {
-    path: '',
+    path: "",
     component: AppComponent,
   },
   {
-    path: 'register',
-    component: RegisterComponent
+    path: "register",
+    component: RegisterComponent,
   },
   {
-    path: 'login',
-    component: LoginComponent
-  }
-
+    path: "login",
+    component: LoginComponent,
+  },
+  {
+    path: "dashboard",
+    component: DashboardComponent,
+  },
 ];
