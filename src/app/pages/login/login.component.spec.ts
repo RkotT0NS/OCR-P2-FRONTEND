@@ -1,30 +1,29 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { RegisterComponent } from './register.component';
-import { provideHttpClient } from '@angular/common/http';
-import { UserService } from '../../core/service/user.service';
-import { UserMockService } from '../../core/service/user-mock.service';
+import { LoginComponent } from "./login.component";
+import { provideHttpClient } from "@angular/common/http";
+import { UserService } from "../../core/service/user.service";
+import { UserMockService } from "../../core/service/user-mock.service";
 
-describe('RegisterComponent', () => {
-  let component: RegisterComponent;
-  let fixture: ComponentFixture<RegisterComponent>;
+describe("LoginComponent", () => {
+  let component: LoginComponent;
+  let fixture: ComponentFixture<LoginComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegisterComponent],
+      imports: [LoginComponent],
       providers: [
         provideHttpClient(),
         { provide: UserService, useValue: UserMockService },
-      ]
-    })
-    .compileComponents();
+      ],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(RegisterComponent);
+    fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("display a login page", () => {
     expect(component).toBeTruthy();
   });
 });
