@@ -1,17 +1,18 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { MaterialModule } from '../../shared/material.module';
-import { UserService } from '../../core/service/user.service';
-import { Register } from '../../core/models/Register';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import { Router } from "@angular/router";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { CommonModule } from "@angular/common";
+import { MaterialModule } from "../../shared/material.module";
+import { UserService } from "../../core/service/user.service";
+import { Register } from "../../core/models/Register";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 @Component({
-  selector: 'app-register',
+  selector: "app-register",
   imports: [CommonModule, MaterialModule],
-  templateUrl: './register.component.html',
+  templateUrl: "./register.component.html",
   standalone: true,
-  styleUrl: './register.component.css'
+  styleUrl: "./register.component.css",
 })
 export class RegisterComponent implements OnInit {
   private userService = inject(UserService);
@@ -20,15 +21,15 @@ export class RegisterComponent implements OnInit {
   registerForm: FormGroup = new FormGroup({});
   submitted: boolean = false;
 
+  constructor(private router: Router) {}
+
   ngOnInit() {
-    this.registerForm = this.formBuilder.group(
-      {
-        firstName: ['', Validators.required],
-        lastName: ['', Validators.required],
-        login: ['', Validators.required],
-        password: ['', Validators.required]
-      },
-    );
+    this.registerForm = this.formBuilder.group({
+      firstName: ["", Validators.required],
+      lastName: ["", Validators.required],
+      login: ["", Validators.required],
+      password: ["", Validators.required],
+    });
   }
 
   get form() {
@@ -41,19 +42,26 @@ export class RegisterComponent implements OnInit {
       return;
     }
     const registerUser: Register = {
-      firstName: this.registerForm.get('firstName')?.value,
-      lastName: this.registerForm.get('lastName')?.value,
-      login: this.registerForm.get('login')?.value,
-      password: this.registerForm.get('password')?.value
+      firstName: this.registerForm.get("firstName")?.value,
+      lastName: this.registerForm.get("lastName")?.value,
+      login: this.registerForm.get("login")?.value,
+      password: this.registerForm.get("password")?.value,
     };
-    this.userService.register(registerUser)
+    this.userService
+      .register(registerUser)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(
-      () => {
-        alert('SUCCESS!! :-)');
-        // TODO : router l'utilisateur vers la page de login
-      },
-    );
+      .subscribe({
+        next: (response) => {
+          console.log(response);
+          this.router.navigate(["/login"]);
+        },
+        error: (err) => {
+          // here backend respond with an error or is unavailable
+          console.error(err);
+          // this.error = 'Failed to fetch data';
+        },
+        // 'complete' block also exists, but is less common for simple GETs
+      });
   }
 
   onReset(): void {
