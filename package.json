@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve --host 127.0.0.1 --poll 1000",
     "build": "ng build",
+    "ng:help": "ng help",
     "watch": "ng build --watch --configuration development",
     "test": "jest",
     "test:watch": "jest --watch",
