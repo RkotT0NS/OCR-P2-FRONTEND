@@ -36,6 +36,7 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     this.loginForm = this.formBuilder.group({
       login: ["", Validators.required],
+      // password: [""],
       password: ["", Validators.required],
     });
   }

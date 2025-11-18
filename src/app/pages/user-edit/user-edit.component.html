@@ -1,1 +1,9 @@
 <p>user-edit works!</p>
+<form (submit)="update($event)">
+  <app-first-name-field />
+  <app-last-name-field />
+  <app-login-field />
+  <app-password-field />
+  <button type="submit">save</button>
+
+</form>

@@ -26,6 +26,10 @@ export class DashboardComponent implements OnInit {
 
   constructor(private router: Router) {}
 
+  logout(): void {
+    localStorage.removeItem("token");
+    this.router.navigate(["/login"]);
+  }
   async ngOnInit() {
     const rawToken = localStorage.getItem("token");
     if (rawToken === null || rawToken.length === 0) {
