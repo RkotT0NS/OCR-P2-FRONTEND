@@ -4,6 +4,9 @@ import { LoginComponent } from "./pages/login/login.component";
 import { DashboardComponent } from "./pages/dashboard/dashboard.component";
 
 import { AppComponent } from "./app.component";
+import { UserDetailsComponent } from "./pages/user-details/user-details.component";
+import { UserEditComponent } from "./pages/user-edit/user-edit.component";
+import { UserDeleteComponent } from "./pages/user-delete/user-delete.component";
 
 export const routes: Routes = [
   {
@@ -21,5 +24,17 @@ export const routes: Routes = [
   {
     path: "dashboard",
     component: DashboardComponent,
+  },
+  {
+    path: "dashboard/edit",
+    component: UserEditComponent,
+  },
+  {
+    path: "dashboard/delete",
+    component: UserDeleteComponent,
+  },
+  {
+    path: "dashboard/user/:login",
+    component: UserDetailsComponent,
   },
 ];

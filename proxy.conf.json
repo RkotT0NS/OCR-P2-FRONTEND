@@ -2,5 +2,17 @@
   "/api": {
     "target": "http://localhost:8888",
     "secure": false
+  },
+  "/users": {
+    "target": "http://localhost:8888",
+    "secure": false
+  },
+  "/user": {
+    "target": "http://localhost:8888",
+    "secure": false
+  },
+  "/me": {
+    "target": "http://localhost:8888",
+    "secure": false
   }
 }

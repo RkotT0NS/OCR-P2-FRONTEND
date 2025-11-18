@@ -59,12 +59,6 @@ export class LoginComponent implements OnInit {
     };
     this.userService.login(loginUser).subscribe({
       next: (responseString) => {
-        // 3. This runs on success. The 'responseString' is the string
-        //    from your API.
-        // this.isLoading = false;
-        // this.serverResponse = responseString;
-        console.log(jwtDecode(responseString));
-        console.log("Server response:", responseString);
         localStorage.setItem("token", responseString);
         this.router.navigate(["/dashboard"]);
       },
@@ -73,15 +67,17 @@ export class LoginComponent implements OnInit {
         if (err?.error && typeof err.error === "string") {
           try {
             const apiError = JSON.parse(err.error) as LoginApiError;
+            // 1. Handle empty error message
             this.errorMessage = apiError.message || "Missing error message.";
           } catch (error) {
+            // 2. Handle invalid error message
             this.errorMessage = "Failed to parse error message.";
           }
         } else if (err.status === 0) {
-          // 2. Handle network errors
+          // 3. Handle network errors
           this.errorMessage = "Could not connect to the server.";
         } else {
-          // 3. Handle other server errors (e.g., 500, 404)
+          // 4. Handle other server errors (e.g., 500, 404)
           this.errorMessage = `Error ${err.status}: ${err.statusText}`;
         }
       },

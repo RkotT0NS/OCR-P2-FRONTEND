@@ -1,0 +1,14 @@
+<div class="card m-3">
+  <h5 class="card-header">User <strong>{{ userLogin }}</strong>'s details</h5>
+  <div class="card-body">
+    @if (userDetails === undefined) {
+      <p>Loading user details ...</p>
+    }@else {
+      <p>Below is the public account information:</p>
+      <dl>
+        <dt>full name<dt><dd>{{userDetails.fullName}}</dd>
+        <dt>registration date</dt><dd>{{userDetails.created_at}}</dd>
+      </dl>
+    }
+  </div>
+</div>

@@ -1,6 +1,38 @@
 <div class="card m-3">
   <h5 class="card-header">Dashboard</h5>
   <div class="card-body">
-    <p>Welcome to the dashboard {{ userLogin }}!</p>
+    <p>Welcome to the dashboard <strong>{{ userLogin }}</strong>!</p>
+    @if (currentUserDetails === undefined) {
+      <p>Loading your account ...</p>
+    }@else {
+      <p>Below are your user information (except internal id or password):</p>
+      <dl>
+        <dt>first name<dt><dd>{{currentUserDetails.firstName}}</dd>
+        <dt>last name<dt><dd>{{currentUserDetails.lastName}}</dd>
+        <dt>registration date</dt><dd>{{currentUserDetails.created_at}}</dd>
+        <dt>last modification date</dt><dd>{{currentUserDetails.updated_at}}</dd>
+      </dl>
+    }
+    <ul>
+      <li>
+    <a href="/dashboard/edit">Edit my account</a>
+      </li>
+      <li>
+    <a href="/dashboard/delete">Delete my account</a>
+      </li>
+    </ul>
   </div>
+  <section class="card-body">
+    <h6>Other users</h6>
+    @if (userList !== undefined && userList.length === 0) {
+      <div>Loading  ...</div>
+    }
+    @if (userList !== undefined && userList.length > 0) {
+      <ul>
+        @for (otherUserLogin of userList; track otherUserLogin) {
+          <li><a href="/dashboard/user/{{ otherUserLogin }}">{{otherUserLogin}}</a></li>
+        }
+      </ul>
+    }
+  </section>
 </div>
