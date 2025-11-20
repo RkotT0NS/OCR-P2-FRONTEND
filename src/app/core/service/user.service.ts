@@ -5,6 +5,9 @@ import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { CurrentUserDetails } from "../models/CurrentUserDetails";
 import { UserDetails } from "../models/UserDetails";
+import { UpdateCurrentUser } from "../models/UpdateCurrentUser";
+import { UserListItem } from "../models/UserListItem";
+import { UpdateUser } from "../models/UpdateUser";
 
 @Injectable({
   providedIn: "root",
@@ -22,15 +25,43 @@ export class UserService {
       responseType: "text" as "json",
     });
   }
-  getUsers(token: string): Observable<string[]> {
-    return this.httpClient.get<string[]>("/users", {
+  getUsers(token: string): Observable<UserListItem[]> {
+    return this.httpClient.get<UserListItem[]>("/users", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
   }
-  getUser(token: string, userLogin: string): Observable<UserDetails> {
-    return this.httpClient.get<UserDetails>(`/user/${userLogin}`, {
+  getUser(token: string, userUuid: string): Observable<UserDetails> {
+    return this.httpClient.get<UserDetails>(`/user/${userUuid}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  getEditableUser(
+    token: string,
+    userUuid: string,
+  ): Observable<CurrentUserDetails> {
+    return this.httpClient.get<CurrentUserDetails>(`/api/manage/${userUuid}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  saveEditableUser(
+    token: string,
+    userUuid: string,
+    user: UpdateUser,
+  ): Observable<UserDetails> {
+    return this.httpClient.put<UserDetails>(`/api/manage/${userUuid}`, user, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  saveUser(token: string, user: UpdateCurrentUser): Observable<UserDetails> {
+    return this.httpClient.put<UserDetails>(`/me`, user, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

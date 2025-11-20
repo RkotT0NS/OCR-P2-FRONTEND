@@ -4,4 +4,5 @@ export interface CurrentUserDetails {
   login: string;
   created_at: string;
   updated_at: string;
+  isAdmin: boolean;
 }

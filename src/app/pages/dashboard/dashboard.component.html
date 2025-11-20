@@ -1,27 +1,57 @@
 <div class="card m-3">
   <h5 class="card-header">Dashboard</h5>
   <div class="card-body">
-    <p>Welcome to the dashboard <strong>{{ userLogin }}</strong>!</p>
     @if (currentUserDetails === undefined) {
       <p>Loading your account ...</p>
     }@else {
-      <p>Below are your user information (except internal id or password):</p>
+      <form (submit)="update($event)">
+        <p>Welcome to the dashboard <strong>{{ currentUserDetails.login }}</strong>!</p>
+        <p>
+          Editable user information
+          <button [disabled]="!isUpdatable()">save updated values</button>
+        </p>
+        <dl>
+          <app-first-name-field
+            [initialValue]="currentUserDetails.firstName"
+            [hasValidValue]="firstNameValid"
+            [hasEditedValue]="firstNameUpdate"
+          >
+            <dt>first name<dt><dd>{{currentUserDetails.firstName}}</dd>
+          </app-first-name-field>
+          <app-last-name-field
+            [initialValue]="currentUserDetails.lastName"
+            [hasValidValue]="lastNameValid"
+            [hasEditedValue]="lastNameUpdate"
+            >
+          <dt>last name<dt><dd>{{currentUserDetails.lastName}}</dd>
+            </app-last-name-field>
+
+          <app-login-field
+            [initialValue]="currentUserDetails.login"
+            [hasValidValue]="loginValid"
+            [hasEditedValue]="loginUpdate"
+          >
+          <dt>login<dt><dd>{{currentUserDetails.login}}</dd>
+          </app-login-field>
+
+          <app-password-field
+            [hasValidValue]="passwordValid"
+            [hasEditedValue]="passwordUpdate"
+          />
+        </dl>
+      </form>
+      <p>Journal</p>
       <dl>
-        <dt>first name<dt><dd>{{currentUserDetails.firstName}}</dd>
-        <dt>last name<dt><dd>{{currentUserDetails.lastName}}</dd>
         <dt>registration date</dt><dd>{{currentUserDetails.created_at}}</dd>
         <dt>last modification date</dt><dd>{{currentUserDetails.updated_at}}</dd>
       </dl>
     }
     <ul>
       <li>
-    <a href="/dashboard/logout" (click)="logout()">Logout</a>
+        <a href="/dashboard/logout" (click)="logout($event)">Logout</a>
       </li>
       <li>
-    <a href="/dashboard/edit">Edit my account</a>
-      </li>
-      <li>
-    <a href="/dashboard/delete">Delete my account</a>
+        <a href="/dashboard/delete">Delete my account</a>
       </li>
     </ul>
   </div>
@@ -30,10 +60,10 @@
     @if (userList !== undefined && userList.length === 0) {
       <div>Loading  ...</div>
     }
-    @if (userList !== undefined && userList.length > 0) {
+    @if (currentUserDetails!==undefined && userList !== undefined && userList.length > 0) {
       <ul>
-        @for (otherUserLogin of userList; track otherUserLogin) {
-          <li><a href="/dashboard/user/{{ otherUserLogin }}">{{otherUserLogin}}</a></li>
+        @for (otherUser of userList; track otherUser) {
+          <li><a href="/dashboard/{{currentUserDetails.isAdmin ? 'edit' : 'user'}}/{{ otherUser.uuid }}">{{otherUser.login}}</a></li>
         }
       </ul>
     }

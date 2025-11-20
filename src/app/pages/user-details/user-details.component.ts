@@ -13,12 +13,14 @@ import { jwtDecode } from "jwt-decode";
 export class UserDetailsComponent implements OnInit {
   route: ActivatedRoute = inject(ActivatedRoute);
   private userService = inject(UserService);
-  userLogin: string | undefined;
+  userUuid: string | undefined;
   userDetails: UserDetails | undefined;
   constructor(private router: Router) {
-    this.userLogin = this.route.snapshot.params["login"];
+    this.userUuid = this.route.snapshot.params["uuid"];
   }
   async ngOnInit() {
+    // extract in a guard
+    // <
     const rawToken = localStorage.getItem("token");
     if (rawToken === null || rawToken.length === 0) {
       this.router.navigate(["/login"]);
@@ -31,10 +33,11 @@ export class UserDetailsComponent implements OnInit {
       this.router.navigate(["/login?token-expired"]);
       return;
     }
+    // >
 
     this.route.paramMap.subscribe((params: ParamMap) => {
-      const login = params.get("login") ?? "unknown";
-      this.userService.getUser(rawToken, login).subscribe((userDetails) => {
+      const uuid = params.get("uuid") ?? "unknown";
+      this.userService.getUser(rawToken, uuid).subscribe((userDetails) => {
         this.userDetails = userDetails;
       });
     });

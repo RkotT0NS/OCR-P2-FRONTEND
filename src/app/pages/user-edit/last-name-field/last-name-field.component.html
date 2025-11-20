@@ -1,5 +1,6 @@
 
 @if (editView === false) {
+  <ng-content></ng-content>
   <div class="form-row">
     <button (click)="edit($event)">edit last name</button>
   </div>
@@ -11,6 +12,9 @@
       <input
         type="text"
         name="lastName"
+        value="{{initialValue}}"
+        (input)="valueChange($event)"
+        (change)="valueChange($event)"
         class="form-control"
       />
     </div>

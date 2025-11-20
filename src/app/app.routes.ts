@@ -26,15 +26,15 @@ export const routes: Routes = [
     component: DashboardComponent,
   },
   {
-    path: "dashboard/edit",
-    component: UserEditComponent,
-  },
-  {
     path: "dashboard/delete",
     component: UserDeleteComponent,
   },
   {
-    path: "dashboard/user/:login",
+    path: "dashboard/user/:uuid",
     component: UserDetailsComponent,
+  },
+  {
+    path: "dashboard/edit/:uuid",
+    component: UserEditComponent,
   },
 ];

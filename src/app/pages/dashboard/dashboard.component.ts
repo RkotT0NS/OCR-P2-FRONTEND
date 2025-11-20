@@ -1,11 +1,23 @@
 // import { Component, DestroyRef, inject, OnInit } from "@angular/core";
-import { Component, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  WritableSignal,
+  computed,
+  inject,
+  signal,
+} from "@angular/core";
 import { Router } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { MaterialModule } from "../../shared/material.module";
 import { jwtDecode } from "jwt-decode";
 import { UserService } from "../../core/service/user.service";
 import { CurrentUserDetails } from "../../core/models/CurrentUserDetails";
+import { FirstNameFieldComponent } from "../user-edit/first-name-field/first-name-field.component";
+import { LastNameFieldComponent } from "../user-edit/last-name-field/last-name-field.component";
+import { PasswordFieldComponent } from "../user-edit/password-field/password-field.component";
+import { LoginFieldComponent } from "../user-edit/login-field/login-field.component";
+import { UserListItem } from "../../core/models/UserListItem";
 export interface LoginApiError {
   timestamp: string;
   details: string;
@@ -13,22 +25,100 @@ export interface LoginApiError {
 }
 @Component({
   selector: "app-login",
-  imports: [CommonModule, MaterialModule],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    FirstNameFieldComponent,
+    LastNameFieldComponent,
+    PasswordFieldComponent,
+    LoginFieldComponent,
+  ],
   templateUrl: "./dashboard.component.html",
   standalone: true,
   styleUrl: "./dashboard.component.css",
 })
 export class DashboardComponent implements OnInit {
+  //edition signals
+  firstNameUpdate: WritableSignal<boolean> = signal(false);
+  firstNameValid: WritableSignal<boolean> = signal(false);
+
+  lastNameUpdate: WritableSignal<boolean> = signal(false);
+  lastNameValid: WritableSignal<boolean> = signal(false);
+
+  passwordUpdate: WritableSignal<boolean> = signal(false);
+  passwordValid: WritableSignal<boolean> = signal(false);
+
+  loginUpdate: WritableSignal<boolean> = signal(false);
+  loginValid: WritableSignal<boolean> = signal(false);
+
+  isUncommittedUpdateValid = computed(
+    () =>
+      !(
+        (this.firstNameUpdate() && !this.firstNameValid()) ||
+        (this.lastNameUpdate() && !this.lastNameValid()) ||
+        (this.passwordUpdate() && !this.passwordValid()) ||
+        (this.loginUpdate() && !this.loginValid())
+      ),
+  );
+  hasUncommittedUpdate = computed(
+    () =>
+      this.firstNameUpdate() ||
+      this.lastNameUpdate() ||
+      this.passwordUpdate() ||
+      this.loginUpdate(),
+  );
+  isUpdatable = computed(
+    () => this.hasUncommittedUpdate() && this.isUncommittedUpdateValid(),
+  );
   private userService = inject(UserService);
   userLogin: string | undefined;
-  userList: string[] | undefined;
+  userUuid: string | undefined;
+  userList: UserListItem[] | undefined;
   currentUserDetails: CurrentUserDetails | undefined;
 
   constructor(private router: Router) {}
+  update(event: SubmitEvent) {
+    event.preventDefault();
 
-  logout(): void {
-    localStorage.removeItem("token");
-    this.router.navigate(["/login"]);
+    const rawToken = localStorage.getItem("token");
+    if (rawToken === null || rawToken.length === 0) {
+      this.router.navigate(["/login"]);
+      return;
+    }
+
+    const formData = new FormData(event.target as HTMLFormElement);
+    const firstName: string | undefined =
+      (formData.get("firstName") as string) ?? undefined;
+    const lastName: string | undefined =
+      (formData.get("lastName") as string) ?? undefined;
+    const login: string | undefined =
+      (formData.get("login") as string) ?? undefined;
+    const currentPassword: string | undefined =
+      (formData.get("currentPassword") as string) ?? undefined;
+    const newPassword: string | undefined =
+      (formData.get("newPassword") as string) ?? undefined;
+
+    this.userService
+      .saveUser(rawToken, {
+        firstName,
+        lastName,
+        login,
+        currentPassword,
+        newPassword,
+      })
+      .subscribe(() => {
+        this.firstNameUpdate.set(false);
+        this.lastNameUpdate.set(false);
+        this.passwordUpdate.set(false);
+        this.loginUpdate.set(false);
+      });
+  }
+  logout(event?: MouseEvent): void {
+    if (typeof event !== "undefined") {
+      event.preventDefault();
+      localStorage.removeItem("token");
+      this.router.navigate(["/login"]);
+    }
   }
   async ngOnInit() {
     const rawToken = localStorage.getItem("token");
@@ -43,9 +133,11 @@ export class DashboardComponent implements OnInit {
       this.router.navigate(["/login?token-expired"]);
       return;
     }
+    this.userLogin = sub || "unknown";
+    this.userUuid = sub || "unknown";
     this.userService.getUsers(rawToken).subscribe((userList) => {
       this.userList = userList.filter(
-        (otherUserLogin) => otherUserLogin !== this.userLogin,
+        (otherUser) => otherUser.uuid !== this.userUuid,
       );
     });
     this.userService
@@ -63,6 +155,5 @@ export class DashboardComponent implements OnInit {
           }).format(new Date(currentUserDetails.updated_at)),
         };
       });
-    this.userLogin = sub || "unknown";
   }
 }
