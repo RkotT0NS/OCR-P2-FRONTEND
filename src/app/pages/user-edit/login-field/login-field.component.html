@@ -1,1 +1,20 @@
-<p>login-field works!</p>
+@if (editView === false) {
+  <div class="form-row">
+    <button (click)="edit($event)">edit login</button>
+  </div>
+}
+@else {
+  <div class="form-row">
+    <div class="form-group col-5">
+      <label>Login</label>
+      <input
+        type="text"
+        name="login"
+        class="form-control"
+      />
+    </div>
+  </div>
+  <div class="form-row">
+    <button (click)="cancel($event)">cancel login edition</button>
+  </div>
+}

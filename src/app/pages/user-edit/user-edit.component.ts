@@ -23,7 +23,7 @@ export class UserEditComponent {
     if (typeof event !== "undefined") {
       event.preventDefault();
       const targetedForm = event.target as HTMLFormElement;
-      console.log(new FormData(targetedForm));
+      console.log(Array.from(new FormData(targetedForm).keys()));
     }
   }
 }

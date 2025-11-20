@@ -1,1 +1,21 @@
-<p>last-name-field works!</p>
+
+@if (editView === false) {
+  <div class="form-row">
+    <button (click)="edit($event)">edit last name</button>
+  </div>
+}
+@else {
+  <div class="form-row">
+    <div class="form-group col-5">
+      <label>Last Name</label>
+      <input
+        type="text"
+        name="lastName"
+        class="form-control"
+      />
+    </div>
+  </div>
+  <div class="form-row">
+    <button (click)="cancel($event)">cancel last name edition</button>
+  </div>
+}
