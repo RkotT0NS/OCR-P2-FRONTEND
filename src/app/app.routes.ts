@@ -7,6 +7,7 @@ import { AppComponent } from "./app.component";
 import { UserDetailsComponent } from "./pages/user-details/user-details.component";
 import { UserEditComponent } from "./pages/user-edit/user-edit.component";
 import { UserDeleteComponent } from "./pages/user-delete/user-delete.component";
+import { authGuard } from "./auth.guard";
 
 export const routes: Routes = [
   {
@@ -24,17 +25,21 @@ export const routes: Routes = [
   {
     path: "dashboard",
     component: DashboardComponent,
+    canActivate: [authGuard],
   },
   {
     path: "dashboard/delete",
     component: UserDeleteComponent,
+    canActivate: [authGuard],
   },
   {
     path: "dashboard/user/:uuid",
     component: UserDetailsComponent,
+    canActivate: [authGuard],
   },
   {
     path: "dashboard/edit/:uuid",
     component: UserEditComponent,
+    canActivate: [authGuard],
   },
 ];

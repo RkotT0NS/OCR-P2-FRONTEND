@@ -18,6 +18,7 @@ import { LastNameFieldComponent } from "../user-edit/last-name-field/last-name-f
 import { PasswordFieldComponent } from "../user-edit/password-field/password-field.component";
 import { LoginFieldComponent } from "../user-edit/login-field/login-field.component";
 import { UserListItem } from "../../core/models/UserListItem";
+import { getTokenInformation } from "../../auth.guard";
 export interface LoginApiError {
   timestamp: string;
   details: string;
@@ -79,9 +80,8 @@ export class DashboardComponent implements OnInit {
   constructor(private router: Router) {}
   update(event: SubmitEvent) {
     event.preventDefault();
-
-    const rawToken = localStorage.getItem("token");
-    if (rawToken === null || rawToken.length === 0) {
+    const tokenInformation = getTokenInformation();
+    if (tokenInformation === false) {
       this.router.navigate(["/login"]);
       return;
     }
@@ -99,7 +99,7 @@ export class DashboardComponent implements OnInit {
       (formData.get("newPassword") as string) ?? undefined;
 
     this.userService
-      .saveUser(rawToken, {
+      .saveUser(tokenInformation.value, {
         firstName,
         lastName,
         login,
@@ -107,41 +107,42 @@ export class DashboardComponent implements OnInit {
         newPassword,
       })
       .subscribe(() => {
+        if (typeof this.currentUserDetails !== "undefined") {
+          if (typeof firstName === "string") {
+            this.currentUserDetails.firstName = firstName;
+          }
+          if (typeof lastName === "string") {
+            this.currentUserDetails.lastName = lastName;
+          }
+          if (typeof login === "string") {
+            this.currentUserDetails.login = login;
+          }
+        }
         this.firstNameUpdate.set(false);
         this.lastNameUpdate.set(false);
         this.passwordUpdate.set(false);
         this.loginUpdate.set(false);
       });
   }
-  logout(event?: MouseEvent): void {
-    if (typeof event !== "undefined") {
-      event.preventDefault();
-      localStorage.removeItem("token");
-      this.router.navigate(["/login"]);
-    }
+  logout(event: MouseEvent): void {
+    event.preventDefault();
+    localStorage.removeItem("token");
+    this.router.navigate(["/login"]);
   }
   async ngOnInit() {
-    const rawToken = localStorage.getItem("token");
-    if (rawToken === null || rawToken.length === 0) {
+    const tokenInformation = getTokenInformation();
+    if (tokenInformation === false) {
       this.router.navigate(["/login"]);
       return;
     }
-
-    const { sub, exp } = jwtDecode(rawToken) as { sub: string; exp: number };
-    if (exp * 1000 < Date.now()) {
-      localStorage.removeItem("token");
-      this.router.navigate(["/login?token-expired"]);
-      return;
-    }
-    this.userLogin = sub || "unknown";
-    this.userUuid = sub || "unknown";
-    this.userService.getUsers(rawToken).subscribe((userList) => {
+    this.userUuid = tokenInformation.uuid;
+    this.userService.getUsers(tokenInformation.value).subscribe((userList) => {
       this.userList = userList.filter(
         (otherUser) => otherUser.uuid !== this.userUuid,
       );
     });
     this.userService
-      .getCurrentUser(rawToken)
+      .getCurrentUser(tokenInformation.value)
       .subscribe((currentUserDetails) => {
         this.currentUserDetails = {
           ...currentUserDetails,

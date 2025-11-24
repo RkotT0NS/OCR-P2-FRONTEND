@@ -24,6 +24,7 @@ export class FirstNameFieldComponent extends FieldComponent implements OnInit {
       if (value === initialValue) {
         errors.push("new value must be different from previous value");
       }
+
       if (errors.length === 0) {
         return {
           success: true,
