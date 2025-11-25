@@ -21,13 +21,13 @@ First, you need to remove the old build dependencies and install the new ones.
     ```
       
     You will keep a local version of `ng` for schematic use, but the core build process changes. Or you can use `@analogjs/cli` for a more streamlined experience and rely on `npx @angular/cli@19.2.16 --version` for legacy Angular CLI versions.
-2.  **Install Analog and Vite Dependencies:**
+2.  **Install Analog and nx migration Dependencies:**
     Install the necessary packages for Analog and Vite.
 
     ```bash
-    npm i -D @analogjs/platform @analogjs/vite-plugin-angular vite 
-    # typescript
+    npm i -D @analogjs/platform @nx/devkit
     ```
+    run `npm run ng -- generate @analogjs/platform:migrate --project "$(jq -r .name package.json)"`
 
 ## 2\. ⚙️ Configuration Files
 
