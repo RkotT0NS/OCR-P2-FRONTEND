@@ -25,7 +25,7 @@ First, you need to remove the old build dependencies and install the new ones.
     Install the necessary packages for Analog and Vite.
 
     ```bash
-    npm i -D @analogjs/platform @analogjs/vite-plugin-angular @angular/build vite  
+    npm i -D @analogjs/platform @analogjs/vite-plugin-angular vite 
     # typescript
     ```
 
