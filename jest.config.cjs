@@ -6,4 +6,5 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   collectCoverage: true,
   coverageReporters: ['html'],
+  coverageDirectory: "./jest-coverage"
 };
