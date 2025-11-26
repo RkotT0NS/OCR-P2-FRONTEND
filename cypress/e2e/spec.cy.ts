@@ -1,6 +1,8 @@
-describe('My First Test', () => {
-  it('Visits the initial project page', () => {
-    cy.visit('/')
-    cy.contains('app is running')
-  })
-})
+describe("My First Test", () => {
+  it("Visits the initial project page", () => {
+    cy.visit("/");
+    cy.contains("login");
+    cy.contains("home");
+    cy.contains("register");
+  });
+});

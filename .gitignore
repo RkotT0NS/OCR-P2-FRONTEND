@@ -33,6 +33,8 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+/.nyc_output
+/jest-coverage
 /libpeerconnection.log
 testem.log
 /typings
@@ -40,3 +42,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+.nx/cache
+.nx/workspace-data

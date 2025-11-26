@@ -3,12 +3,14 @@ import { ActivatedRoute, ParamMap, Router } from "@angular/router";
 import { UserDetails } from "../../core/models/UserDetails";
 import { UserService } from "../../core/service/user.service";
 import { jwtDecode } from "jwt-decode";
+import { MenuComponent } from "../../shared/private/menu/menu.component";
 
 @Component({
   selector: "app-user-details",
-  standalone: false,
+  standalone: true,
   templateUrl: "./user-details.component.html",
   styleUrl: "./user-details.component.css",
+  imports: [MenuComponent],
 })
 export class UserDetailsComponent implements OnInit {
   route: ActivatedRoute = inject(ActivatedRoute);

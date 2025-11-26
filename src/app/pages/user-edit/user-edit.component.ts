@@ -15,12 +15,14 @@ import { CurrentUserDetails } from "../../core/models/CurrentUserDetails";
 import { jwtDecode } from "jwt-decode";
 import { PasswordOverrideFieldComponent } from "./password-override-field/password-override-field.component";
 import { UpdateUser } from "../../core/models/UpdateUser";
+import { MenuComponent } from "../../shared/private/menu/menu.component";
 
 @Component({
   selector: "app-user-edit",
   standalone: true,
   templateUrl: "./user-edit.component.html",
   imports: [
+    MenuComponent,
     FirstNameFieldComponent,
     LastNameFieldComponent,
     PasswordOverrideFieldComponent,
@@ -126,9 +128,11 @@ export class UserEditComponent implements OnInit {
       const uuid = params.get("uuid") ?? "unknown";
       this.userService.getEditableUser(rawToken, uuid).subscribe({
         next: (userDetails) => {
+          console.log(userDetails);
           this.userDetails = userDetails;
         },
-        error: () => {
+        error: (error) => {
+          console.log(error);
           this.userEditionUnavailable = true;
         },
       });

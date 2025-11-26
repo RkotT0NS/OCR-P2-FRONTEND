@@ -1,1 +1,6 @@
-<p>user-delete works!</p>
+<app-menu />
+<p>Are you sure you want to delete your users ?</p>
+<!-- Add user information retrieval as a file to stick with GDPR regulation -->
+<form (submit)="delete($event)">
+  <button>Confirm deletion</button>
+</form>

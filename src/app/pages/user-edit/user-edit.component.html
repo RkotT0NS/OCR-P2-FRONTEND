@@ -1,43 +1,46 @@
-@if(userDetails === undefined) {
-  @if(userEditionUnavailable) {
-    <p> User edition is unavailable, <a href="/dashboard/user/{{route.snapshot.params['uuid']??'unknown'}}">view public user information</a></p>
+<app-menu />
+<div class="card m-3">
+  @if(userDetails === undefined) {
+    @if(userEditionUnavailable) {
+      <p> User edition is unavailable, <a href="/dashboard/user/{{route.snapshot.params['uuid']??'unknown'}}">view public user information</a></p>
+    } @else {
+      <p> Loading...</p>
+    }
   } @else {
-    <p> Loading...</p>
-  }
-} @else {
-  <form (submit)="update($event)">
-    <p>
-      Editable user information
-      <button [disabled]="!isUpdatable()">save updated values</button>
-    </p>
-    <dl>
-      <app-first-name-field
-        [initialValue]="userDetails.firstName"
-        [hasValidValue]="firstNameValid"
-        [hasEditedValue]="firstNameUpdate"
-      >
-        <dt>first name<dt><dd>{{userDetails.firstName}}</dd>
-      </app-first-name-field>
-      <app-last-name-field
-        [initialValue]="userDetails.lastName"
-        [hasValidValue]="lastNameValid"
-        [hasEditedValue]="lastNameUpdate"
+    <form (submit)="update($event)">
+      <p>
+        Editable user information
+        <button [disabled]="!isUpdatable()">save updated values</button>
+      </p>
+      <dl>
+        <app-first-name-field
+          [initialValue]="userDetails.firstName"
+          [hasValidValue]="firstNameValid"
+          [hasEditedValue]="firstNameUpdate"
         >
-        <dt>last name<dt><dd>{{userDetails.lastName}}</dd>
-      </app-last-name-field>
+          <dt>first name<dt><dd>{{userDetails.firstName}}</dd>
+        </app-first-name-field>
+        <app-last-name-field
+          [initialValue]="userDetails.lastName"
+          [hasValidValue]="lastNameValid"
+          [hasEditedValue]="lastNameUpdate"
+          >
+          <dt>last name<dt><dd>{{userDetails.lastName}}</dd>
+        </app-last-name-field>
 
-      <app-login-field
-        [initialValue]="userDetails.login"
-        [hasValidValue]="loginValid"
-        [hasEditedValue]="loginUpdate"
-      >
-        <dt>login<dt><dd>{{userDetails.login}}</dd>
-      </app-login-field>
+        <app-login-field
+          [initialValue]="userDetails.login"
+          [hasValidValue]="loginValid"
+          [hasEditedValue]="loginUpdate"
+        >
+          <dt>login<dt><dd>{{userDetails.login}}</dd>
+        </app-login-field>
 
-      <app-password-override-field
-        [hasValidValue]="passwordValid"
-        [hasEditedValue]="passwordUpdate"
-      />
-    </dl>
-  </form>
-}
+        <app-password-override-field
+          [hasValidValue]="passwordValid"
+          [hasEditedValue]="passwordUpdate"
+        />
+      </dl>
+    </form>
+  }
+</div>
