@@ -1,3 +1,4 @@
+<app-menu />
 <div class="card m-3">
   <h5 class="card-header">Dashboard</h5>
   <div class="card-body">
@@ -46,14 +47,7 @@
         <dt>last modification date</dt><dd>{{currentUserDetails.updated_at}}</dd>
       </dl>
     }
-    <ul>
-      <li>
-        <a href="/dashboard/logout" (click)="logout($event)">Logout</a>
-      </li>
-      <li>
-        <a href="/dashboard/delete">Delete my account</a>
-      </li>
-    </ul>
+    <a href="/dashboard/delete">Delete my account</a>
   </div>
   <section class="card-body">
     <h6>Other users</h6>

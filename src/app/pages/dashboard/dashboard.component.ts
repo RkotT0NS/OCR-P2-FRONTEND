@@ -10,7 +10,6 @@ import {
 import { Router } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { MaterialModule } from "../../shared/material.module";
-import { jwtDecode } from "jwt-decode";
 import { UserService } from "../../core/service/user.service";
 import { CurrentUserDetails } from "../../core/models/CurrentUserDetails";
 import { FirstNameFieldComponent } from "../user-edit/first-name-field/first-name-field.component";
@@ -19,6 +18,7 @@ import { PasswordFieldComponent } from "../user-edit/password-field/password-fie
 import { LoginFieldComponent } from "../user-edit/login-field/login-field.component";
 import { UserListItem } from "../../core/models/UserListItem";
 import { getTokenInformation } from "../../auth.guard";
+import { MenuComponent } from "../../shared/private/menu/menu.component";
 export interface LoginApiError {
   timestamp: string;
   details: string;
@@ -33,6 +33,7 @@ export interface LoginApiError {
     LastNameFieldComponent,
     PasswordFieldComponent,
     LoginFieldComponent,
+    MenuComponent,
   ],
   templateUrl: "./dashboard.component.html",
   standalone: true,
@@ -123,11 +124,6 @@ export class DashboardComponent implements OnInit {
         this.passwordUpdate.set(false);
         this.loginUpdate.set(false);
       });
-  }
-  logout(event: MouseEvent): void {
-    event.preventDefault();
-    localStorage.removeItem("token");
-    this.router.navigate(["/login"]);
   }
   async ngOnInit() {
     const tokenInformation = getTokenInformation();
