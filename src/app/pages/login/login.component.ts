@@ -10,6 +10,7 @@ import { jwtDecode } from "jwt-decode";
 // import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Observable, catchError, of } from "rxjs"; // Import RxJS operators
 import { HttpErrorResponse } from "@angular/common/http";
+import { MenuComponent } from "../../shared/public/menu/menu.component";
 export interface LoginApiError {
   timestamp: string;
   details: string;
@@ -17,7 +18,7 @@ export interface LoginApiError {
 }
 @Component({
   selector: "app-login",
-  imports: [CommonModule, MaterialModule],
+  imports: [CommonModule, MaterialModule, MenuComponent],
   templateUrl: "./login.component.html",
   standalone: true,
   styleUrl: "./login.component.css",

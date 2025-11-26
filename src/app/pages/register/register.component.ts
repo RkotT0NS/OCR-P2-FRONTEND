@@ -6,10 +6,11 @@ import { MaterialModule } from "../../shared/material.module";
 import { UserService } from "../../core/service/user.service";
 import { Register } from "../../core/models/Register";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { MenuComponent } from "../../shared/public/menu/menu.component";
 
 @Component({
   selector: "app-register",
-  imports: [CommonModule, MaterialModule],
+  imports: [CommonModule, MaterialModule, MenuComponent],
   templateUrl: "./register.component.html",
   standalone: true,
   styleUrl: "./register.component.css",
