@@ -10,7 +10,11 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "cypress:open": "cypress open",
-    "cypress:run": "cypress run"
+    "cypress:run": "cypress run",
+    "serve:coverage": "vite --mode coverage",
+    "cypress:run:coverage": "cypress run --env coverage=true --e2e",
+    "coverage:report:text": "nyc report --reporter=lcov --reporter=text-summary",
+    "coverage:report:html": "nyc report --reporter=html"
   },
   "private": true,
   "dependencies": {
@@ -43,6 +47,7 @@
     "@analogjs/vitest-angular": "^2.1.0",
     "@angular/build": "^19.2.19",
     "@angular/compiler-cli": "^19.2.0",
+    "@cypress/code-coverage": "^3.14.7",
     "@cypress/schematic": "^4.1.4",
     "@nx/devkit": "^22.1.1",
     "@nx/vite": "^22.0.0",
@@ -55,8 +60,10 @@
     "jest-preset-angular": "^14.5.1",
     "jsdom": "^22.0.0",
     "ng-packagr": "^19.2.0",
+    "nyc": "^17.1.0",
     "typescript": "~5.7.2",
     "vite": "^7.2.4",
+    "vite-plugin-istanbul": "^7.2.1",
     "vite-tsconfig-paths": "^4.2.0",
     "vitest": "^3.0.0"
   },

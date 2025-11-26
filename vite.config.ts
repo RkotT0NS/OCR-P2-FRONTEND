@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 
 import { defineConfig } from "vite";
+import istanbul from "vite-plugin-istanbul";
 import analog from "@analogjs/platform";
 
 import viteTsConfigPaths from "vite-tsconfig-paths";
@@ -27,7 +28,22 @@ export default defineConfig(({ mode }) => {
       }),
 
       viteTsConfigPaths(),
-    ],
+      // Apply Istanbul plugin only in 'coverage' mode
+      mode === "coverage" &&
+        istanbul({
+          include: "src/**/*.ts", // Target your Angular source files
+          exclude: [
+            "node_modules",
+            "src/**/*.spec.ts",
+            "src/**/*.cy.ts",
+            "src/test.ts",
+          ], // Exclude test and node modules
+          extension: [".ts", ".js", ".jsx", ".tsx"],
+          cypress: true, // Optimizes instrumentation for Cypress
+          requireEnv: false, // Ensures the plugin runs even without specific env vars
+          // Note: For newer Angular projects using esbuild, you may need to ensure source maps are correctly handled.
+        }),
+    ].filter(Boolean), // Filter out the false value if mode !== 'coverage'
     server: {
       port: 4200,
       fs: {
