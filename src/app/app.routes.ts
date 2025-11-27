@@ -39,6 +39,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: "dashboard/delete/:uuid",
+    component: UserDeleteComponent,
+    canActivate: [authGuard],
+  },
+  {
     path: "dashboard/edit/:uuid",
     component: UserEditComponent,
     canActivate: [authGuard],

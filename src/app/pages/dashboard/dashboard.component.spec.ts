@@ -4,6 +4,7 @@ import { DashboardComponent } from "./dashboard.component";
 import { provideHttpClient } from "@angular/common/http";
 import { UserService } from "../../core/service/user.service";
 import { UserMockService } from "../../core/service/user-mock.service";
+import { removeDecodedTokenValues } from "../../auth.guard";
 describe("DashboardComponent", () => {
   let component: DashboardComponent;
   let fixture: ComponentFixture<DashboardComponent>;
@@ -16,6 +17,8 @@ describe("DashboardComponent", () => {
     routerSpy = {
       navigate: jest.fn(),
     };
+    // ensure we enters test case with a clean localStorage
+    removeDecodedTokenValues();
     // routerSpy = jasmine.createSpyObj("Router", ["navigate"]);
     await TestBed.configureTestingModule({
       imports: [DashboardComponent],
@@ -29,6 +32,7 @@ describe("DashboardComponent", () => {
     fixture = TestBed.createComponent(DashboardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    console.log("toto");
   });
 
   it.todo("display a dashboard page if a valid token exists in localStorage");
@@ -44,4 +48,15 @@ describe("DashboardComponent", () => {
   it.todo(
     "redirect to the login page if the token in localStorage has expired and delete it",
   );
+  it.only("redirect to the login page if the token in localStorage is invalid and delete it", () => {
+    localStorage.setItem("token", "abcdefgh");
+    expect(component).toBeTruthy();
+    // 4. Trigger ngOnInit() by running change detection
+    fixture.detectChanges();
+
+    // 5. Assert that the spy was called with the correct path
+    expect(routerSpy.navigate).toHaveBeenCalledTimes(1);
+    expect(routerSpy.navigate).toHaveBeenCalledWith(["/login"]);
+    expect(localStorage.getItem("token")).toBe(null);
+  });
 });

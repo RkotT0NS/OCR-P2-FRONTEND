@@ -10,6 +10,7 @@
     <form (submit)="update($event)">
       <p>
         Editable user information
+        <a href="/dashboard/delete/{{userUuid}}">delete user</a>
         <button [disabled]="!isUpdatable()">save updated values</button>
       </p>
       <dl>

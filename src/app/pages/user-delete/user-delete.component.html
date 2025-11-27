@@ -1,6 +1,30 @@
 <app-menu />
-<p>Are you sure you want to delete your users ?</p>
-<!-- Add user information retrieval as a file to stick with GDPR regulation -->
-<form (submit)="delete($event)">
-  <button>Confirm deletion</button>
-</form>
+<div class="card m-3">
+  @if(typeof this.deletionSuccess !== "boolean") {
+    <p>
+       @if(typeof this.userUuid === "string") {
+        Are you sure you want to delete user <em>{{this.userUuid}}</em> ?
+       } @else {
+        Are you sure you want to delete yourself ?
+       }
+    </p>
+    <!-- Add user information retrieval as a file to stick with GDPR regulation -->
+    <form (submit)="delete($event)">
+      <button>Confirm deletion</button>
+    </form>
+  }
+  @if(this.deletionSuccess === true) {
+    @if(typeof this.userUuid === "string") {
+      user <em>{{this.userUuid}}</em> has been deleted, <a href="/dashboard">return to dashboard</a>
+    } @else {
+      you have been unregistered from the application,  <a href="/">return to home</a>
+    }
+  }
+  @if(this.deletionSuccess === false) {
+    @if(typeof this.userUuid === "string") {
+      user <em>{{this.userUuid}}</em> deletion failed for unknown reason, <a href="/dashboard">return to dashboard</a>
+    } @else {
+      your user deletion failed for unknown reason, <a href="/dashboard">return to dashboard</a>
+    }
+  }
+</div>

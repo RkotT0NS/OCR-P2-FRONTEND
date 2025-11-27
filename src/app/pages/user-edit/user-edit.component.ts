@@ -128,11 +128,9 @@ export class UserEditComponent implements OnInit {
       const uuid = params.get("uuid") ?? "unknown";
       this.userService.getEditableUser(rawToken, uuid).subscribe({
         next: (userDetails) => {
-          console.log(userDetails);
           this.userDetails = userDetails;
         },
         error: (error) => {
-          console.log(error);
           this.userEditionUnavailable = true;
         },
       });
