@@ -55,6 +55,14 @@ export default defineConfig(({ mode }) => {
         //   changeOrigin: true,
         //   rewrite: (path) => path.replace(/^\/api/, ""),
         // },
+        "/api/manage": {
+          target: "http://localhost:8888",
+          secure: false,
+        },
+        "/api/register": {
+          target: "http://localhost:8888",
+          secure: false,
+        },
         "/api/login": {
           target: "http://localhost:8888",
           secure: false,
