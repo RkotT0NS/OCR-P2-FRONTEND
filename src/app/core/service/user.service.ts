@@ -60,6 +60,13 @@ export class UserService {
       },
     });
   }
+  deleteEditableUser(token: string, userUuid: string): Observable<Object> {
+    return this.httpClient.delete<Object>(`/api/manage/${userUuid}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
   saveUser(token: string, user: UpdateCurrentUser): Observable<UserDetails> {
     return this.httpClient.put<UserDetails>(`/me`, user, {
       headers: {
@@ -69,6 +76,13 @@ export class UserService {
   }
   getCurrentUser(token: string): Observable<CurrentUserDetails> {
     return this.httpClient.get<CurrentUserDetails>("/me", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  deleteCurrentUser(token: string): Observable<Object> {
+    return this.httpClient.delete<Object>("/me", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
