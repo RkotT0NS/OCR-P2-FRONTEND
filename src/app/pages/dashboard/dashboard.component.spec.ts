@@ -197,6 +197,45 @@ describe("DashboardComponent", () => {
       expect(mockUserService.saveUser).not.toHaveBeenCalled();
     });
 
+    it("should reset update signals after successful save", () => {
+      getTokenInformationSpy.mockReturnValue(mockTokenInfo);
+      component.firstNameUpdate.set(true);
+      component.lastNameUpdate.set(true);
+      component.passwordUpdate.set(true);
+      component.loginUpdate.set(true);
+      mockUserService.saveUser.mockReturnValue(of({} as any));
+
+      component.update(mockEvent);
+
+      expect(component.firstNameUpdate()).toBe(false);
+      expect(component.lastNameUpdate()).toBe(false);
+      expect(component.passwordUpdate()).toBe(false);
+      expect(component.loginUpdate()).toBe(false);
+    });
+
+    it("should not update currentUserDetails if it is undefined", () => {
+      getTokenInformationSpy.mockReturnValue(mockTokenInfo);
+      component.currentUserDetails = undefined;
+      mockFormData.set("firstName", "Jane");
+      mockUserService.saveUser.mockReturnValue(of({} as any));
+
+      expect(() => component.update(mockEvent)).not.toThrow();
+    });
+    // The three following tests ordering is needed to avoid remnant FormData values
+    it("should only update fields that are provided", () => {
+      getTokenInformationSpy.mockReturnValue(mockTokenInfo);
+      component.currentUserDetails = { ...mockCurrentUser };
+      mockFormData.set("firstName", "Jane");
+      // Only firstName is set
+      mockUserService.saveUser.mockReturnValue(of({} as any));
+
+      component.update(mockEvent);
+
+      expect(component.currentUserDetails.firstName).toBe("Jane");
+      expect(component.currentUserDetails.lastName).toBe("Doe"); // Unchanged
+      expect(component.currentUserDetails.login).toBe("johndoe"); // Unchanged
+    });
+
     it("should extract form data and call saveUser", () => {
       getTokenInformationSpy.mockReturnValue(mockTokenInfo);
       mockFormData.set("firstName", "Jane");
@@ -233,45 +272,6 @@ describe("DashboardComponent", () => {
       expect(component.currentUserDetails.firstName).toBe("Jane");
       expect(component.currentUserDetails.lastName).toBe("Smith");
       expect(component.currentUserDetails.login).toBe("janesmith");
-    });
-
-    it("should reset update signals after successful save", () => {
-      getTokenInformationSpy.mockReturnValue(mockTokenInfo);
-      component.firstNameUpdate.set(true);
-      component.lastNameUpdate.set(true);
-      component.passwordUpdate.set(true);
-      component.loginUpdate.set(true);
-      mockUserService.saveUser.mockReturnValue(of({} as any));
-
-      component.update(mockEvent);
-
-      expect(component.firstNameUpdate()).toBe(false);
-      expect(component.lastNameUpdate()).toBe(false);
-      expect(component.passwordUpdate()).toBe(false);
-      expect(component.loginUpdate()).toBe(false);
-    });
-
-    it("should not update currentUserDetails if it is undefined", () => {
-      getTokenInformationSpy.mockReturnValue(mockTokenInfo);
-      component.currentUserDetails = undefined;
-      mockFormData.set("firstName", "Jane");
-      mockUserService.saveUser.mockReturnValue(of({} as any));
-
-      expect(() => component.update(mockEvent)).not.toThrow();
-    });
-
-    it("should only update fields that are provided", () => {
-      getTokenInformationSpy.mockReturnValue(mockTokenInfo);
-      component.currentUserDetails = { ...mockCurrentUser };
-      mockFormData.set("firstName", "Jane");
-      // Only firstName is set
-      mockUserService.saveUser.mockReturnValue(of({} as any));
-
-      component.update(mockEvent);
-
-      expect(component.currentUserDetails.firstName).toBe("Jane");
-      expect(component.currentUserDetails.lastName).toBe("Doe"); // Unchanged
-      expect(component.currentUserDetails.login).toBe("johndoe"); // Unchanged
     });
   });
 
