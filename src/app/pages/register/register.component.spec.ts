@@ -237,7 +237,6 @@ describe("RegisterComponent", () => {
     it("should log response on successful registration", () => {
       const mockResponse = { success: true, userId: 123 };
       userService.register.mockReturnValue(of(mockResponse));
-      jest.spyOn(console, "log").mockImplementation();
 
       component.registerForm.patchValue({
         firstName: "John",
@@ -248,7 +247,7 @@ describe("RegisterComponent", () => {
 
       component.onSubmit();
 
-      expect(console.log).toHaveBeenCalledWith(mockResponse);
+      expect(router.navigate).toHaveBeenCalledWith(["/login"]);
     });
 
     it("should return early if form is invalid", () => {

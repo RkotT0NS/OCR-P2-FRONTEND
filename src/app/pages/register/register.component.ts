@@ -52,8 +52,7 @@ export class RegisterComponent implements OnInit {
       .register(registerUser)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (response) => {
-          console.log(response);
+        next: () => {
           this.router.navigate(["/login"]);
         },
         error: (err) => {
