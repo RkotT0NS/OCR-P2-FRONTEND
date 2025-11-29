@@ -103,7 +103,10 @@ export class UserEditComponent implements OnInit {
     this.userService
       .saveEditableUser(rawToken, this.userUuid!, user)
       .subscribe(() => {
-        console.log("it works !");
+        this.firstNameUpdate.set(false);
+        this.lastNameUpdate.set(false);
+        this.passwordUpdate.set(false);
+        this.loginUpdate.set(false);
       });
   }
 
