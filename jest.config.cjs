@@ -6,5 +6,9 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   collectCoverage: true,
   coverageReporters: ['html'],
-  coverageDirectory: "./jest-coverage"
+  coverageDirectory: "./jest-coverage",
+  coveragePathIgnorePatterns: [
+    "/node_modules/",
+    "<rootDir>/src/app/core/service/user-mock.service.ts"
+  ]
 };
