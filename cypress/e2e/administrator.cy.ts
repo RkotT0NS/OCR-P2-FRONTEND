@@ -29,15 +29,18 @@ describe("User with admin role (administrator)", () => {
       .find("button")
       .contains("edit first name")
       .click();
+    cy.get('[name="firstName"]').clear();
     cy.get('[name="firstName"]').type("first name"); // was Bruce
 
     cy.get("app-last-name-field")
       .find("button")
       .contains("edit last name")
       .click();
+    cy.get('[name="lastName"]').clear();
     cy.get('[name="lastName"]').type("last name"); // was Wayne
 
     cy.get("app-login-field").find("button").contains("edit login").click();
+    cy.get('[name="login"]').clear();
     cy.get('[name="login"]').type("no one"); // was batman
 
     cy.get("app-password-override-field")
@@ -64,15 +67,18 @@ describe("User with admin role (administrator)", () => {
       .find("button")
       .contains("edit first name")
       .click();
+    cy.get('[name="firstName"]').clear();
     cy.get('[name="firstName"]').type("Bruce");
 
     cy.get("app-last-name-field")
       .find("button")
       .contains("edit last name")
       .click();
+    cy.get('[name="lastName"]').clear();
     cy.get('[name="lastName"]').type("Wayne");
 
     cy.get("app-login-field").find("button").contains("edit login").click();
+    cy.get('[name="login"]').clear();
     cy.get('[name="login"]').type("batman");
 
     cy.get("app-password-override-field")
@@ -89,7 +95,7 @@ describe("User with admin role (administrator)", () => {
     // => refresh is the only option right now
     cy.reload();
 
-    cy.get("app-first-name-field").find("dd").contains("first name");
+    cy.get("app-first-name-field").find("dd").contains("Bruce");
   });
   it("can't edit other administrator", () => {
     cy.visit("/");
