@@ -97,6 +97,31 @@ describe("User with admin role (administrator)", () => {
 
     cy.get("app-first-name-field").find("dd").contains("Bruce");
   });
+  it("can delete standard user", () => {
+    //create a new user
+    cy.visit("/");
+    cy.get("body").find("a").contains("register").click();
+    cy.location("pathname").should("equal", "/register");
+    cy.get('[formcontrolname="firstName"]').type("initial firstname");
+    cy.get('[formcontrolname="lastName"]').type("initial lastname");
+    cy.get('[formcontrolname="login"]').type("booh");
+    cy.get('[formcontrolname="password"]').type("dcba");
+    cy.get(".btn-primary").click();
+    cy.location("pathname").should("equal", "/login");
+
+    //login as administrator
+    cy.get('[formcontrolname="login"]').type("taster");
+    cy.get('[formcontrolname="password"]').type("dcba");
+    cy.get(".btn-primary").click();
+    cy.location("pathname").should("equal", "/dashboard");
+
+    // delete newly created user
+    cy.get(".card-body ul").find("a").contains("booh").click();
+    cy.get("app-first-name-field").find("dd").contains("initial firstname");
+    cy.get("app-user-edit").find("a").contains("delete user").click();
+    cy.get(".card").find("form>button").contains("Confirm deletion").click();
+    cy.get(".card").contains("has been deleted");
+  });
   it("can't edit other administrator", () => {
     cy.visit("/");
     cy.get("body").find("a").contains("login").click();
