@@ -14,6 +14,7 @@
     "cypress:run": "cypress run",
     "serve:coverage": "vite --mode coverage",
     "cypress:run:coverage": "cypress run --env coverage=true --e2e",
+    "cypress:open:coverage": "cypress open --env coverage=true --e2e",
     "coverage:report:text": "nyc report --reporter=lcov --reporter=text-summary",
     "coverage:report:html": "nyc report --reporter=html"
   },
