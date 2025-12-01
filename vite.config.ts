@@ -49,12 +49,10 @@ export default defineConfig(({ mode }) => {
       fs: {
         allow: ["."],
       },
+      watch: {
+        ignored: ["**/coverage/**", "**/jest-coverage/**"],
+      },
       proxy: {
-        // "/api": {
-        //   target: "http://localhost:3000",
-        //   changeOrigin: true,
-        //   rewrite: (path) => path.replace(/^\/api/, ""),
-        // },
         "/api/manage": {
           target: "http://localhost:8888",
           secure: false,
