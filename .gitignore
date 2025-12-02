@@ -34,7 +34,6 @@ yarn-error.log
 /connect.lock
 /coverage
 /.nyc_output
-/jest-coverage
 /libpeerconnection.log
 testem.log
 /typings
